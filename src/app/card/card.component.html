@@ -1,0 +1,14 @@
+<div class="card" (click)="onEdit()">
+  <h2>{{ title }}</h2>
+  <div class="card-content">
+    <ng-content></ng-content>
+  </div>
+  <div class="card-actions">
+    <button class="btn-edit" (click)="onEdit(); $event.stopPropagation()">
+      ✏️ Editar
+    </button>
+    <button class="btn-delete" (click)="onDelete(); $event.stopPropagation()">
+      🗑️ Remover
+    </button>
+  </div>
+</div>
