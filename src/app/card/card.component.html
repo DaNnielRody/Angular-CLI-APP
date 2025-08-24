@@ -1,9 +1,19 @@
 <div class="card" (click)="onEdit()">
-  <h2>{{ title }}</h2>
+  <div class="card-header">
+    <h2>{{ title }}</h2>
+    <span class="status-badge" [class]="getStatusClass()">{{ status }}</span>
+  </div>
   <div class="card-content">
     <ng-content></ng-content>
   </div>
   <div class="card-actions">
+    <button
+      class="btn-status"
+      (click)="onChangeStatus($event)"
+      title="Alterar Status"
+    >
+      🔄 Status
+    </button>
     <button class="btn-edit" (click)="onEdit(); $event.stopPropagation()">
       ✏️ Editar
     </button>

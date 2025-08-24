@@ -44,6 +44,19 @@
     </form>
   </div>
 
+  <div class="filter-container">
+    <h3>Filtrar por Status</h3>
+    <select
+      [value]="selectedStatus"
+      (change)="onStatusFilterChange($event)"
+      class="status-filter"
+    >
+      <option *ngFor="let status of statusOptions" [value]="status">
+        {{ status }}
+      </option>
+    </select>
+  </div>
+
   <div class="cards-container">
     <h2>Cards Existentes</h2>
     <div class="cards-grid">
@@ -51,8 +64,10 @@
         *ngFor="let card of cards"
         [id]="card.id"
         [title]="card.title"
+        [status]="card.status"
         (editCard)="onEditCard($event)"
         (deleteCard)="onDeleteCard($event)"
+        (changeStatus)="onChangeCardStatus($event)"
       >
         {{ card.content }}
       </app-card>
